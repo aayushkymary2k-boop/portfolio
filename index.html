@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="architecture.css">
 </head>
 <body>
 <a class="skip" href="#ask">Skip to content</a>
@@ -77,20 +78,63 @@
         <p><a href="https://github.com/aayushkymary2k-boop/MedGround">MedGround on GitHub</a></p>
       </div>
 
-      <figure>
-        <ol class="flow-list">
-          <li><b>Search twice.</b> Embeddings find passages by meaning and BM25 finds them by words, five each.</li>
-          <li><b>Fuse ranks.</b> Each list adds 1 / (60 + rank).</li>
-          <li><b>Rescore pairs.</b> A cross-encoder reads question and passage together and keeps up to eight.</li>
-          <li><b>Answer or decline.</b> If nothing clears the threshold, it <mark>declines</mark>.</li>
-        </ol>
-        <figcaption>The path a question takes through MedGround.</figcaption>
-      </figure>
+      <div class="arch" id="architecture">
+        <h4>Architecture</h4>
+        <div class="arch-tabs" role="group" aria-label="Choose a pipeline" hidden>
+          <button type="button" data-flow="flow-ingest">Ingestion</button>
+          <button type="button" data-flow="flow-answer">Retrieval</button>
+          <button type="button" data-flow="flow-eval">Evaluation</button>
+        </div>
+
+        <figure id="flow-ingest">
+          <figcaption><b>Ingestion.</b> Turns the textbooks into two searchable indexes.</figcaption>
+          <ol class="flow">
+            <li class="node"><b>Raw medical textbooks</b> .txt files</li>
+            <li class="node"><b>Text splitter</b> 1,000 characters, 200 overlap</li>
+            <li class="node"><b>Text chunks</b></li>
+            <li class="split">
+              <ol><li class="node"><b>OpenAI embeddings</b> text-embedding-3-small</li><li class="node store"><b>ChromaDB</b> Vector store</li></ol>
+              <ol><li class="node"><b>BM25 tokenization</b></li><li class="node store"><b>BM25 index</b> Sparse index, .pkl</li></ol>
+            </li>
+          </ol>
+        </figure>
+
+        <figure id="flow-answer">
+          <figcaption><b>Retrieval and generation.</b> Searches both indexes, ranks what comes back, and answers from it.</figcaption>
+          <ol class="flow">
+            <li class="node"><b>User query</b></li>
+            <li class="node"><b>Hybrid retriever</b></li>
+            <li class="split">
+              <ol><li class="node store"><b>ChromaDB</b> Dense search, top 5</li><li class="node"><b>Semantic results</b></li></ol>
+              <ol><li class="node store"><b>BM25 index</b> Sparse search, top 5</li><li class="node"><b>BM25 results</b></li></ol>
+            </li>
+            <li class="merge" aria-hidden="true"></li>
+            <li class="node"><b>Reciprocal Rank Fusion</b> 1 / (60 + rank)</li>
+            <li class="node"><b>Cross-encoder reranker</b> ms-marco-MiniLM-L-6-v2</li>
+            <li class="node"><b>Final context</b> Top 8 chunks</li>
+            <li class="node"><b>LangChain agent, gpt-5</b> Reads the user query and the final context</li>
+            <li class="node end"><b>Grounded medical answer</b></li>
+          </ol>
+        </figure>
+
+        <figure id="flow-eval">
+          <figcaption><b>Evaluation.</b> Builds a balanced test set and scores the answers.</figcaption>
+          <ol class="flow">
+            <li class="node"><b>US question bank</b> .jsonl</li>
+            <li class="node"><b>Topic classifier</b> Keyword matching</li>
+            <li class="node"><b>Medical topics</b> Cardiology, neurology and others</li>
+            <li class="node"><b>Stratified sampling</b></li>
+            <li class="node"><b>Evaluation dataset</b> 10 per topic, plus unanswerable questions</li>
+            <li class="node"><b>Automated evaluation</b> RAGAS</li>
+            <li class="node end"><b>Metrics</b> Faithfulness and context precision</li>
+          </ol>
+        </figure>
+      </div>
 
       <div class="pair">
         <div>
           <h4>Testing what it shouldn’t answer</h4>
-          <p>The evaluation set has 157 questions: ten from each of 15 topic groups, plus seven the textbooks can’t answer. One of those seven asks how to prepare a béarnaise sauce.</p>
+          <p>The evaluation set has 157 questions: ten from each of 15 topic groups, plus seven the textbooks can’t answer. One of those seven asks how to prepare a béarnaise sauce. If no passage clears the cross-encoder threshold, the evaluation pipeline declines instead of guessing.</p>
         </div>
         <div>
           <h4>Scoring the rest</h4>
@@ -171,5 +215,6 @@
 </main>
 </div>
 <script src="app.js"></script>
+<script src="architecture.js"></script>
 </body>
 </html>
