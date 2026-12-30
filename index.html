@@ -9,8 +9,8 @@
 <meta property="og:description" content="I build retrieval systems that answer from their sources, and say so when they can't. Ask my resume a question.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aayushkymary2k-boop.github.io/portfolio/">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1412'/%3E%3Crect x='6' y='9' width='20' height='5' fill='%23f2b84b'/%3E%3Crect x='6' y='18' width='13' height='5' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffe3cc'/%3E%3Crect x='6' y='9' width='20' height='5' fill='%23a53a17'/%3E%3Crect x='6' y='18' width='13' height='5' fill='%233b1a10'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
@@ -78,6 +78,16 @@
         <p><a href="https://github.com/aayushkymary2k-boop/MedGround">MedGround on GitHub</a></p>
       </div>
 
+      <figure>
+        <ol class="flow-list">
+          <li><b>Search twice.</b> Embeddings find passages by meaning and BM25 finds them by words, five each.</li>
+          <li><b>Fuse ranks.</b> Each list adds 1 / (60 + rank).</li>
+          <li><b>Rescore pairs.</b> A cross-encoder reads question and passage together and keeps up to eight.</li>
+          <li><b>Answer or decline.</b> If nothing clears the threshold, it <mark>declines</mark>.</li>
+        </ol>
+        <figcaption>The path a question takes through MedGround.</figcaption>
+      </figure>
+
       <details class="arch" id="architecture">
         <summary>See the architecture</summary>
         <div class="arch-tabs" role="group" aria-label="Choose a pipeline" hidden>
@@ -134,7 +144,7 @@
       <div class="pair">
         <div>
           <h4>Testing what it shouldn’t answer</h4>
-          <p>The evaluation set has 157 questions: ten from each of 15 topic groups, plus seven the textbooks can’t answer. One of those seven asks how to prepare a béarnaise sauce. If no passage clears the cross-encoder threshold, the evaluation pipeline declines instead of guessing.</p>
+          <p>The evaluation set has 157 questions: ten from each of 15 topic groups, plus seven the textbooks can’t answer. One of those seven asks how to prepare a béarnaise sauce.</p>
         </div>
         <div>
           <h4>Scoring the rest</h4>

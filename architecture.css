@@ -1,5 +1,5 @@
 /* MedGround pipeline diagrams. Connectors are drawn with borders so they reflow on phones. */
-.arch{margin:1.5rem 0 2rem;--gap:1.75rem;--col:.75rem;--wire:#6f7f77}
+.arch{margin:1.5rem 0 2rem;--gap:1.75rem;--col:.75rem;--wire:#b5694a}
 .arch summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none;padding:.8rem 1rem;border:1px solid var(--line);border-radius:8px;font-weight:700}
 .arch summary::-webkit-details-marker{display:none}
 .arch summary::after{content:"";width:.55rem;height:.55rem;margin-right:.2rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-25%) rotate(45deg)}
@@ -13,14 +13,14 @@
 .arch figcaption{font-size:1rem;margin-bottom:1.25rem}
 .arch figcaption b{color:var(--ink)}
 .flow,.flow ol{list-style:none;margin:0;padding:0}
-.node{position:relative;margin:var(--gap) auto 0;max-width:20rem;padding:.6rem .75rem;text-align:center;font-size:.9rem;line-height:1.4;color:var(--muted);background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
+.node{position:relative;margin:var(--gap) auto 0;max-width:20rem;padding:.6rem .75rem;text-align:center;font-size:.9rem;line-height:1.4;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:8px;overflow-wrap:anywhere}
 .node b{display:block;color:var(--ink)}
 .node::before{content:"";position:absolute;left:50%;bottom:calc(100% + 1px);height:var(--gap);border-left:1px solid var(--wire)}
 .node::after{content:"";position:absolute;left:calc(50% - 4px);bottom:calc(100% + 1px);border:solid transparent;border-width:7px 4.5px 0;border-top-color:var(--wire)}
 .flow>.node:first-child{margin-top:0}
 .flow>.node:first-child::before,.flow>.node:first-child::after{content:none}
-.store{border-color:var(--accent)}
-.end{background:var(--accent);border-color:var(--accent);color:#1a1405}
+.store{background:var(--bg);border-color:var(--deep)}
+.end{background:var(--accent);border-color:var(--accent);color:var(--ink)}
 .end b{color:inherit}
 .split{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:var(--col);margin-top:1rem}
 .split::before{content:"";position:absolute;left:50%;bottom:100%;height:1rem;border-left:1px solid var(--wire)}
