@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aayush Kumar · Retrieval and machine learning</title>
+<meta name="description" content="Aayush Kumar builds retrieval systems that answer from their sources and decline when the sources fall short. Ask this resume a question.">
+<meta property="og:title" content="Aayush Kumar">
+<meta property="og:description" content="I build retrieval systems that answer from their sources, and say so when they can't. Ask my resume a question.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aayushkymary2k-boop.github.io/portfolio/">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230f1412'/%3E%3Crect x='6' y='9' width='20' height='5' fill='%23f2b84b'/%3E%3Crect x='6' y='18' width='13' height='5' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#ask">Skip to content</a>
+<div class="shell">
+<header class="side">
+  <div>
+    <h1>Aayush Kumar</h1>
+    <p class="role">AI and machine learning engineer</p>
+    <p class="lede">I build retrieval systems that answer from their sources, and say so when they can’t.</p>
+    <nav aria-label="Main">
+      <a href="#ask">Ask</a>
+      <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <ul class="links">
+    <li><a href="https://github.com/aayushkymary2k-boop">GitHub</a></li>
+    <li><a href="mailto:06719011621.aiml@gmail.com">Email</a></li>
+    <li class="resume-link" hidden><a href="resume.pdf">Resume (PDF)</a></li>
+  </ul>
+</header>
+
+<main>
+  <section class="hero" id="ask">
+    <h2>Ask my resume</h2>
+    <form id="ask-form" role="search">
+      <label for="q">Your question</label>
+      <div class="field">
+        <input id="q" name="q" type="text" autocomplete="off" enterkeyhint="search" value="How do you keep answers grounded?">
+        <button type="submit">Ask</button>
+      </div>
+    </form>
+    <div class="tries" role="group" aria-label="Example questions">
+      <button type="button">What have you built with RAG?</button>
+      <button type="button">Where have you worked?</button>
+      <button type="button">How do I contact you?</button>
+      <button type="button">What’s the best way to prepare a béarnaise sauce?</button>
+    </div>
+
+    <div class="answer">
+      <p id="status" role="status"></p>
+      <ol id="results"></ol>
+      <details>
+        <summary>How the ranking works</summary>
+        <p>Two searches run in your browser over the passages of my resume. One scores exact words with BM25. The other compares spelling, so some typos still land. Reciprocal Rank Fusion merges the two lists with 1 / (60 + rank), the same formula MedGround uses. If no passage covers enough of the question, the page declines. No language model is involved and nothing you type is sent anywhere.</p>
+      </details>
+      <noscript><p>Search needs JavaScript. The full resume is below.</p></noscript>
+    </div>
+  </section>
+
+  <section id="work">
+    <h2>Work</h2>
+
+    <article class="project" id="medground">
+      <div class="intro">
+        <h3>MedGround</h3>
+        <p class="big">A medical question-answering assistant over 18 textbooks. It is built to answer only from what it retrieves.</p>
+        <p>I worked directly on raw ChromaDB instead of a framework’s retriever classes, so I could see and debug why each passage ranked where it did.</p>
+        <p><a href="https://github.com/aayushkymary2k-boop/MedGround">MedGround on GitHub</a></p>
+      </div>
+
+      <figure>
+        <ol class="flow-list">
+          <li><b>Search twice.</b> Embeddings find passages by meaning and BM25 finds them by words, five each.</li>
+          <li><b>Fuse ranks.</b> Each list adds 1 / (60 + rank).</li>
+          <li><b>Rescore pairs.</b> A cross-encoder reads question and passage together and keeps up to eight.</li>
+          <li><b>Answer or decline.</b> If nothing clears the threshold, it <mark>declines</mark>.</li>
+        </ol>
+        <figcaption>The path a question takes through MedGround.</figcaption>
+      </figure>
+
+      <div class="pair">
+        <div>
+          <h4>Testing what it shouldn’t answer</h4>
+          <p>The evaluation set has 157 questions: ten from each of 15 topic groups, plus seven the textbooks can’t answer. One of those seven asks how to prepare a béarnaise sauce.</p>
+        </div>
+        <div>
+          <h4>Scoring the rest</h4>
+          <p>RAGAS measures faithfulness (does the answer stick to its passages?) and context precision (were they the right passages?).</p>
+        </div>
+      </div>
+    </article>
+
+    <article class="project" id="youtube">
+      <div class="intro">
+        <h3>YouTube transcript chat</h3>
+        <p class="big">The same idea built the fast way, on LangChain abstractions, to compare with the pipeline above.</p>
+        <p><a href="https://github.com/aayushkymary2k-boop/RAG-YoutubeChat">Transcript chat on GitHub</a></p>
+      </div>
+      <div class="scroll" tabindex="0" role="region" aria-label="Comparison of the two projects">
+        <table>
+          <thead><tr><th scope="col">Stage</th><th scope="col">MedGround</th><th scope="col">Transcript chat</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Chunks</th><td>1,000 characters, 200 overlap</td><td>500 characters, 60 overlap</td></tr>
+            <tr><th scope="row">Store</th><td>ChromaDB, called directly</td><td>FAISS through LangChain</td></tr>
+            <tr><th scope="row">Search</th><td>Embeddings and BM25</td><td>Embeddings</td></tr>
+            <tr><th scope="row">Reranking</th><td>Rank fusion, then cross-encoder</td><td>None</td></tr>
+            <tr><th scope="row">Weak context</th><td>Declines before generating</td><td>Prompted to say it doesn’t know</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="row" id="internship">
+      <p class="when">Aug – Sep 2023</p>
+      <div>
+        <h3>Research Intern</h3>
+        <p class="where">University School of Automation and Robotics, GGSIPU, Delhi</p>
+        <p>Built a real-time facial recognition system with Python, OpenCV and TensorFlow that reached 93% accuracy in testing. I trained it on LFW and MS-Celeb-1M, improved it through image preprocessing, and built the interface for live video. A cross-functional team and I deployed it for security and access control.</p>
+      </div>
+    </div>
+    <div class="row" id="volunteer">
+      <p class="when">Feb – Mar 2023</p>
+      <div>
+        <h3>Volunteer, Anugoonj</h3>
+        <p class="where">GGSIPU’s annual cultural festival</p>
+        <p>Helped bring in close to 300 attendees and collected over ₹20,000 in entry fees.</p>
+      </div>
+    </div>
+    <div class="row" id="education">
+      <p class="when">Education</p>
+      <div>
+        <h3>B.Tech, Artificial Intelligence and Machine Learning</h3>
+        <p class="where">University School of Automation and Robotics, GGSIPU, Delhi. CGPA 7.8</p>
+        <p>Coursework in data structures and algorithms, machine learning, deep learning, NLP, transformers, RAG and TensorFlow.</p>
+      </div>
+    </div>
+    <div class="row" id="skills">
+      <p class="when">Skills</p>
+      <div>
+        <p>Pick one to see where it appears in my resume.</p>
+        <dl id="skill-list">
+          <dt>Languages</dt><dd>Python, C++, Java, SQL</dd>
+          <dt>Machine learning</dt><dd>PyTorch, TensorFlow, Hugging Face Transformers, sentence-transformers, OpenCV</dd>
+          <dt>Retrieval and LLMs</dt><dd>LangChain, LangGraph, RAGAS, ChromaDB, FAISS, BM25, OpenAI API</dd>
+          <dt>Tools</dt><dd>NumPy, Pandas, Streamlit, Git</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+<section id="contact">
+  <h2>Have a question this page declined?</h2>
+  <p class="mail"><a href="mailto:06719011621.aiml@gmail.com">06719011621.aiml<wbr>@gmail.com</a></p>
+  <ul>
+    <li><a href="tel:+918750053841">+91 87500 53841</a></li>
+    <li><a href="https://github.com/aayushkymary2k-boop">GitHub</a></li>
+    <li class="resume-link" hidden><a href="resume.pdf">Resume (PDF)</a></li>
+  </ul>
+</section>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
