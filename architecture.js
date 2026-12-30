@@ -10,3 +10,6 @@ function showFlow(id) {
 tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showFlow(b.dataset.flow); });
 tabs.hidden = false;
 showFlow('flow-answer');
+
+// A link straight to #architecture opens it.
+if (location.hash === '#architecture') document.querySelector('#architecture').open = true;

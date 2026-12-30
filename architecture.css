@@ -1,6 +1,11 @@
 /* MedGround pipeline diagrams. Connectors are drawn with borders so they reflow on phones. */
-.arch{margin:2rem 0;--gap:1.75rem;--col:.75rem;--wire:#6f7f77}
-.arch-tabs{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;border-bottom:1px solid var(--line);margin-top:.5rem}
+.arch{margin:1.5rem 0 2rem;--gap:1.75rem;--col:.75rem;--wire:#6f7f77}
+.arch summary{display:flex;justify-content:space-between;align-items:center;gap:1rem;list-style:none;padding:.8rem 1rem;border:1px solid var(--line);border-radius:8px;font-weight:700}
+.arch summary::-webkit-details-marker{display:none}
+.arch summary::after{content:"";width:.55rem;height:.55rem;margin-right:.2rem;border:solid var(--accent);border-width:0 2px 2px 0;transform:translateY(-25%) rotate(45deg)}
+.arch[open] summary::after{transform:translateY(25%) rotate(225deg)}
+.arch summary:hover{border-color:var(--accent)}
+.arch-tabs{display:flex;flex-wrap:wrap;gap:.25rem 1.5rem;border-bottom:1px solid var(--line);margin-top:1rem}
 .arch-tabs button{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:.5rem 0;color:var(--muted);font-weight:500}
 .arch-tabs button:hover{color:var(--ink)}
 .arch-tabs button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
